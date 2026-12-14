@@ -1,0 +1,37 @@
+{
+  "name": "หอผู้ป่วยหนักศัลยกรรม 1 (SICU 1)",
+  "short_name": "SICU 1",
+  "description": "ศูนย์รวมระบบงาน หอผู้ป่วยหนักศัลยกรรม 1 โรงพยาบาลอุดรธานี",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a2b4c",
+  "theme_color": "#1a2b4c",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

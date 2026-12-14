@@ -56,6 +56,14 @@
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
+<!-- PWA App Icon & Manifest -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#1a2b4c">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SICU 1">  
 </head>
 <body class="min-h-screen flex flex-col bg-bgSoft selection:bg-udhPink/20 selection:text-navy">
 
@@ -70,17 +78,7 @@
         <div class="flex items-center gap-3 min-w-0">
           <!-- โลโก้เวกเตอร์ SVG กากบาทการแพทย์ UDH -->
           <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white rounded-xl shadow-sm flex items-center justify-center p-1 shrink-0 border border-pink-100">
-            <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="โลโก้ UDH">
-              <defs>
-                <linearGradient id="udhCrossGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#e91e63"/>
-                  <stop offset="100%" stop-color="#ad1457"/>
-                </linearGradient>
-              </defs>
-              <path d="M22 6 H42 C44.5 6 46 7.5 46 10 V18 H54 C56.5 18 58 19.5 58 22 V42 C58 44.5 56.5 46 54 46 H46 V54 C46 56.5 44.5 58 42 58 H22 C19.5 58 18 56.5 18 54 V46 H10 C7.5 46 6 44.5 6 42 V22 C6 19.5 7.5 18 10 18 H18 V10 C18 7.5 19.5 6 22 6 Z"
-                    fill="#fce4ec" stroke="url(#udhCrossGrad)" stroke-width="3"/>
-              <text x="32" y="37" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="700" font-size="16" fill="#d81b60" letter-spacing="0.5">UDH</text>
-            </svg>
+          <img src="./udh-logo.png" alt="โรงพยาบาลอุดรธานี" style="width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 6px;">  
           </div>
 
           <div class="min-w-0">
@@ -920,5 +918,13 @@
       renderAppsGrid();
     });
   </script>
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .catch((err) => console.error('SW registration failed:', err));
+      });
+    }
+  </script>  
 </body>
 </html>
